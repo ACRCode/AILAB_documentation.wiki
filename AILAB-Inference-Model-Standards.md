@@ -20,8 +20,8 @@ Evaluating AI models from multiple vendors/developers for the same Touch-AI use 
 When a user begins an evaluation of a model, AILab will first build the image and then run the container.  The following outlines Docker build and run requirements and suggestions.
 
 1. Provide a Manifest (ReadMe.md) that must contain the following. See appendix for a sample readme.md
-a. How to build docker linux command line
-i.	Optional: How to build from scratch if there is a GitHub repo associated with the build
+   a. How to build docker linux command line
+      i. Optional: How to build from scratch if there is a GitHub repo associated with the build
 ii.	Suggested base image: Debian slim
 iii.	Build-args
 1.	Include all in the readme
