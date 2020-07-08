@@ -2,8 +2,7 @@
 Open questions:
 1.	Segmentation annotation standard?
 2.	Filepath to input images (to series? Study? Image?) For annotations, how do we know which frame / image a bounding box is on?
-3.	What other file types will the models expect?
-4.	What is a failure? If there are 4 images in a study and model processes 3/4, is that a failure? How should these be logged vs. didn’t process anything in the study?
+3.	What is a failure? If there are 4 images in a study and model processes 3/4, is that a failure? How should these be logged vs. didn’t process anything in the study?
 
 The following may be updated with more functionality in the future. 
 
