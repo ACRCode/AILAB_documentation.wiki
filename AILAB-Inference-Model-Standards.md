@@ -1,0 +1,238 @@
+
+Open questions:
+1.	Segmentation annotation standard?
+2.	Filepath to input images (to series? Study? Image?) For annotations, how do we know which frame / image a bounding box is on?
+3.	What other file types will the models expect?
+4.	What is a failure? If there are 4 images in a study and model processes 3/4, is that a failure? How should these be logged vs. didn’t process anything in the study?
+
+The following may be updated with more functionality in the future. 
+
+# Introduction
+
+The following standards detail how a model should be packaged in order to function within ACR’s AILab framework.  The standards are in line with the Integrating the Healthcare Enterprise (IHE) AI Workflow for Imaging (AIW-I) Technical Framework ( https://www.ihe.net/resources/technical_frameworks/#radiology). AILab expects all models to be packaged in a Docker container. 
+
+Mandatory files:
+1.	Docker image 
+2.	ReadMe.md
+
+# Docker Standards
+
+Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-Lab uses Docker containers to run the model but requires the following content.
+When a user begins an evaluation of a model, AILab will first build the image and then run the container.  The following outlines Docker build and run requirements and suggestions.
+
+1. Provide a Manifest (ReadMe.md) that must contain the following. See appendix for a sample readme.md
+a. How to build docker linux command line
+i.	Optional: How to build from scratch if there is a GitHub repo associated with the build
+ii.	Suggested base image: Debian slim
+iii.	Build-args
+1.	Include all in the readme
+2.	Suggestion: if you foresee needing to tweak any part of your model, make it a build argument so that the whole container does not need to be updated for a small fix
+b.	How to run docker linux command line
+i.	Mandatory Run-args – AILab will set and pass these arguments during run
+1.	Input data folder: string
+2.	Output data folder: string
+3.	Scratch folder: string
+4.	GPU: integer
+5.	Job ID: string
+6.	Report url: string
+ii.	Optional Run-args
+1.	Record all other run-args in the readme file – for example the model weights could be a file passed at run time
+2.	These must have a default value 
+c.	Filetype of expected input. Acceptable filetypes are
+i.	PNG
+ii.	DICOM
+iii.	NIFTI
+iv.	JPEG
+2.	Docker build Logging
+a.	Write to stdout, stderr
+3.	Size limitations
+a.	Remove any unnecessary packages etc.
+b.	Recommend using Debian slim as a base image to keep size down
+4.	Communication between the Docker container and the service
+a.	The container can POST JSON messages back to AILAB service using the report_url run argument provided by the service
+b.	Valid key value pairs
+i.	Mandatory 
+1.	‘jobId’: return the jobID used as a run argument
+ii.	Optional
+1.	‘jobStatus’: ‘running’, ‘complete’, ‘failure’
+a.	Note: sending jobStatus: failure will trigger the AILAB service to stop the container
+2.	‘jobProgress’: integer 0-100 indicating percentage of job completed
+c.	At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
+d.	Example JSONS
+i.	Progress update message
+1.	{'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}
+ii.	Job complete message
+1.	{'jobId':args.job_id, ‘jobStatus’:’complete’}
+
+# Inference Model Standards
+
+Once the container is running, the following outlines input and output formats, and run requirements. 
+
+1.	Logging
+a.	The build logs should be different from the running container’s logs.
+b.	Create a log file where errors are logged in the output data folder
+i.	Unique name = modelname_timestamp.log
+c.	When writing to the log file, always log timestamp, image filepath, type of error
+d.	Continue running if error is not fatal
+2.	Data input
+a.	All files will be located in the input data folder
+b.	The input data folder will have a CSV file with filepaths to studies
+i.	‘input.csv’
+ii.	AILAB will take care of choosing which series/images to send as input
+iii.	All data in the input folder will match the filetype of expected input indicated in the readme.me
+iv.	Each study will have a unique StudyInstanceUID. However, there may be multiple rows in the CSV if a study has more than one file associated with it. 
+v.	CSV format
+1.	Row 1: headers with column names
+2.	Column 1: ‘StudyInstanceUID’
+3.	Column 2: ‘filepath’ (to series? Study? Image? Frame?)
+3.	Data preprocessing
+a.	Models can expect Connect will handle the following data validation and cleansing steps
+i.	Filter studies by body part, exam type, filetype etc.
+ii.	Image filetype transformations
+1.	Basic filetype transformations, AILAB does not guarantee a standard size or shape for any filetype
+2.	E.g. Dicom SR --> NIFTI
+3.	E.g. DICOM --> PNG
+iii.	Dataset validation
+1.	Checks filetype among all data
+2.	Check for missing / invalid annotations
+3.	Series / image selection
+iv.	Deidentification (if necessary)
+v.	Splitting dataset into batches and compiling results (for storage purposes)
+b.	Any other data transformations (like the ones listed below) must be handled within the container
+i.	Resizing, compressing
+ii.	Normalization
+iii.	Flipping, rotating, scaling
+iv.	Filtering / feature extraction
+c.	While AILab will handle data validation and cleansing, we expect the data will not be perfectly formatted at every facility. We strongly recommend using try catch statements during data preprocessing to prevent one weird data point from crashing the entire container.
+i.	Log count of studies successfully processed and count of failures with filepaths and types of errors
+d.	Transforming data
+i.	Save any temporary data to scratch folder
+1.	E.g. numpy objects, processed pngs, tenserflow tensors, jsons etc.
+ii.	Transformed data will not persist once inference is finished
+4.	Model weights
+a.	Recommendation: The model weights can be an input to the container so that it’s easier to update and train in the future without having to update the docker
+i.	H7 file, pt file etc.
+5.	Data Output
+a.	Return raw predictions as JSONs and ACR will run the evaluation metrics
+i.	ACR will provide a sample JSON specific to the use case
+ii.	See JSON structure for more detailed information
+b.	Classification element
+i.	Return a probability distribution across classes
+ii.	JSON example
+1.	{ "name" : "pneumonia_classification"
+        "output" : { "0" : 0, "1", 0.3, "2" : 0.7 }}
+2.	{ "name" : "breast_density_classification"
+        "output" : { "1" : 0, "2", 0.3, "3" : 0.6, “4”: 0.1 }}
+c.	Continuous element
+i.	Return a floating point
+ii.	JSON example
+1.	{ "name" : "pxs_score"
+        "output" : { 7.4 }}
+d.	Segmentation element
+i.	Return a DICOM table in JSON format
+1.	If there are multiple instances / frames in a study, how do we indicate which one the segmentation is on?
+2.	
+ii.	JSON example
+1.	
+e.	Bounding Box element
+i.	Return a Bounding box: (top_left_hand_corner, bottom_right_hand_corner) two points to define rectangle  This should be represented in JSON as defined in DICOM supplement 219 ftp://medical.nema.org/medical/dicom/supps/Frozen/sup219_fz_JSONSR.pdf
+1.	each point is defined as 2 coordinates (x,y) where x is the first dimension corresponds to the horizontal offset, y is the second dimension corresponds to the vertical offset
+2.	For reference:  http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2
+ii.	JSON example
+1.	{"pneumonia_bounding_boxes": {"pneumonia_bounding_box_1":"{"top_left_hand_corner": {"x":3, "y":3}, "bottom_right_hand_corner":{"x":7, "y":7}}}}
+6.	How to access the gpu 
+a.	Models can expect that a GPU will be available to run but it is optional for the model to actually utilize the GPU
+b.	Models must use the latest version of CUDA to access the gpu
+i.	If not, then the developers must provide the docker build from scratch in the documentation
+
+# Model Evaluation
+
+After the container returns the output JSON, the following outlines how AILAB will evaluate the model’s performance on the input data set. 
+See model evaluation standards document
+
+https://acrconfluence.acr.org/pages/viewpage.action?spaceKey=MOON&title=Algorithm+Evaluation+Standards
+
+
+
+ 
+### Appendix
+1.	JSON format
+https://acrconfluence.acr.org/display/MOON/Model+Output+JSON
+2.	Sample ReadMe.md
+apiVersion: core.oam.dev/v1alpha2
+kind: Component
+metadata:
+  name: example-aimodel-server
+spec:
+  workload:
+    apiVersion: core.oam.dev/v1alpha2
+    kind: Server
+    spec:
+      osType: linux
+      containers:
+      - name: my-aimodel-server
+        image: example/my-aimodel-server@sha256:72e996751fe42b2a0c1e6355730dc2751ccda50564fec929f76804a6365ef5ef
+        inputFiletype: DICOM
+        resources:
+          cpu:
+            required: 1.0
+          memory:
+            required: 100MB
+          gpu:
+            required: 1.0
+          volume:
+          - name: "inputVolume"
+            mountPath: run argument
+            accessMode: RO
+            sharingPolicy: Shared
+          - name: "ouputVolume"
+            mountPath: run argument
+            accessMode: RW
+            sharingPolicy: Shared
+          - name: "scratchVolume"
+            mountPath: run argument
+            accessMode: RW
+            sharingPolicy: Shared
+        ports:
+        - name: http
+          value: 8080
+        livenessProbe:
+          httpGet:
+            port: 8080
+            path: /healthz
+        readinessProbe:
+          httpGet:
+            port: 8080
+            path: /healthz
+        parameters:
+          - name: "gpu"
+            type: number
+            defaultValue: 0
+          - name: "reportUrl"
+            type: string
+            defaultValue: “http://foo.bar”
+          - name: "jobId"
+            type: string
+            defaultValue: “job0”
+          - name: "modelFilepath"
+            type: string
+            defaultValue: “model.pt”
+
+3.	Data preprocessing
+Data Cleansing and Validation by AILab	Data Transformation by Model
+i.	Filter studies by body part, exam type, filetype etc.
+ii.	Image filetype transformations
+1.	Dicom SR --> NIFTI
+2.	DICOM --> PNG
+iii.	Dataset validation
+3.	Checks filetype among all data
+4.	Check for missing / invalid annotations
+5.	Series / image selection
+iv.	Anonymization
+6.	On cloud 
+v.	Splitting dataset into batches and compiling results (for storage purposes)	vi.	Resizing, compressing
+vii.	Normalization
+viii.	Flipping, rotating, scaling
+ix.	Filtering (MGH filtered out breast implant studies) / feature extraction
+x.	Anything else
+
