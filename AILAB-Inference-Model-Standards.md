@@ -67,82 +67,81 @@ When a user begins an evaluation of a model, AILab will first build the image an
 
 Once the container is running, the following outlines input and output formats, and run requirements. 
 
-1.	Logging
-a.	The build logs should be different from the running container’s logs.
-b.	Create a log file where errors are logged in the output data folder
-i.	Unique name = modelname_timestamp.log
-c.	When writing to the log file, always log timestamp, image filepath, type of error
-d.	Continue running if error is not fatal
-2.	Data input
-a.	All files will be located in the input data folder
-b.	The input data folder will have a CSV file with filepaths to studies
-i.	‘input.csv’
-ii.	AILAB will take care of choosing which series/images to send as input
-iii.	All data in the input folder will match the filetype of expected input indicated in the readme.me
-iv.	Each study will have a unique StudyInstanceUID. However, there may be multiple rows in the CSV if a study has more than one file associated with it. 
-v.	CSV format
-1.	Row 1: headers with column names
-2.	Column 1: ‘StudyInstanceUID’
-3.	Column 2: ‘filepath’ (to series? Study? Image? Frame?)
-3.	Data preprocessing
-a.	Models can expect Connect will handle the following data validation and cleansing steps
-i.	Filter studies by body part, exam type, filetype etc.
-ii.	Image filetype transformations
-1.	Basic filetype transformations, AILAB does not guarantee a standard size or shape for any filetype
-2.	E.g. Dicom SR --> NIFTI
-3.	E.g. DICOM --> PNG
-iii.	Dataset validation
-1.	Checks filetype among all data
-2.	Check for missing / invalid annotations
-3.	Series / image selection
-iv.	Deidentification (if necessary)
-v.	Splitting dataset into batches and compiling results (for storage purposes)
-b.	Any other data transformations (like the ones listed below) must be handled within the container
-i.	Resizing, compressing
-ii.	Normalization
-iii.	Flipping, rotating, scaling
-iv.	Filtering / feature extraction
-c.	While AILab will handle data validation and cleansing, we expect the data will not be perfectly formatted at every facility. We strongly recommend using try catch statements during data preprocessing to prevent one weird data point from crashing the entire container.
-i.	Log count of studies successfully processed and count of failures with filepaths and types of errors
-d.	Transforming data
-i.	Save any temporary data to scratch folder
-1.	E.g. numpy objects, processed pngs, tenserflow tensors, jsons etc.
-ii.	Transformed data will not persist once inference is finished
-4.	Model weights
-a.	Recommendation: The model weights can be an input to the container so that it’s easier to update and train in the future without having to update the docker
-i.	H7 file, pt file etc.
-5.	Data Output
-a.	Return raw predictions as JSONs and ACR will run the evaluation metrics
-i.	ACR will provide a sample JSON specific to the use case
-ii.	See JSON structure for more detailed information
-b.	Classification element
-i.	Return a probability distribution across classes
-ii.	JSON example
-1.	{ "name" : "pneumonia_classification"
+1. Logging
+   1. The build logs should be different from the running container’s logs.
+   2. Create a log file where errors are logged in the output data folder
+      1. Unique name = modelname_timestamp.log
+   3. When writing to the log file, always log timestamp, image filepath, type of error
+   4. Continue running if error is not fatal
+2. Data input
+   1. All files will be located in the input data folder
+   2. The input data folder will have a CSV file with filepaths to studies
+      1. ‘input.csv’
+      2. AILAB will take care of choosing which series/images to send as input
+      3. All data in the input folder will match the filetype of expected input indicated in the readme.me
+      4. Each study will have a unique StudyInstanceUID. However, there may be multiple rows in the CSV if a study has more than one file associated with it. 
+      5. CSV format
+         1. Row 1: headers with column names
+         2. Column 1: ‘StudyInstanceUID’
+         3. Column 2: ‘filepath’ (to series? Study? Image? Frame?)
+3. Data preprocessing
+   1. Models can expect Connect will handle the following data validation and cleansing steps
+      1. Filter studies by body part, exam type, filetype etc.
+      2. Image filetype transformations
+         1. Basic filetype transformations, AILAB does not guarantee a standard size or shape for any filetype
+         2. E.g. Dicom SR --> NIFTI
+         3. E.g. DICOM --> PNG
+      3. Dataset validation
+         1. Checks filetype among all data
+         2. Check for missing / invalid annotations
+         3. Series / image selection
+      4. Deidentification (if necessary)
+      5. Splitting dataset into batches and compiling results (for storage purposes)
+   2. Any other data transformations (like the ones listed below) must be handled within the container
+      1. Resizing, compressing
+      2. Normalization
+      3. Flipping, rotating, scaling
+      4. Filtering / feature extraction
+   3. While AILab will handle data validation and cleansing, we expect the data will not be perfectly formatted at every facility. We strongly recommend using try catch statements during data preprocessing to prevent one weird data point from crashing the entire container.
+      1. Log count of studies successfully processed and count of failures with filepaths and types of errors
+   4. Transforming data
+      1. Save any temporary data to scratch folder
+         1. E.g. numpy objects, processed pngs, tenserflow tensors, jsons etc.
+      2. Transformed data will not persist once inference is finished
+4. Model weights
+   1. Recommendation: The model weights can be an input to the container so that it’s easier to update and train in the future without having to update the docker
+      1. H7 file, pt file etc.
+5. Data Output
+   1. Return raw predictions as JSONs and ACR will run the evaluation metrics
+      1. ACR will provide a sample JSON specific to the use case
+      2. See JSON structure for more detailed information
+   2. Classification element
+      1. Return a probability distribution across classes
+      2. JSON example
+         1. { "name" : "pneumonia_classification"
         "output" : { "0" : 0, "1", 0.3, "2" : 0.7 }}
-2.	{ "name" : "breast_density_classification"
+         2. { "name" : "breast_density_classification"
         "output" : { "1" : 0, "2", 0.3, "3" : 0.6, “4”: 0.1 }}
-c.	Continuous element
-i.	Return a floating point
-ii.	JSON example
-1.	{ "name" : "pxs_score"
+   3. Continuous element
+      1. Return a floating point
+      2. JSON example
+         1. { "name" : "pxs_score"
         "output" : { 7.4 }}
-d.	Segmentation element
-i.	Return a DICOM table in JSON format
-1.	If there are multiple instances / frames in a study, how do we indicate which one the segmentation is on?
-2.	
-ii.	JSON example
-1.	
-e.	Bounding Box element
-i.	Return a Bounding box: (top_left_hand_corner, bottom_right_hand_corner) two points to define rectangle  This should be represented in JSON as defined in DICOM supplement 219 ftp://medical.nema.org/medical/dicom/supps/Frozen/sup219_fz_JSONSR.pdf
-1.	each point is defined as 2 coordinates (x,y) where x is the first dimension corresponds to the horizontal offset, y is the second dimension corresponds to the vertical offset
-2.	For reference:  http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2
-ii.	JSON example
-1.	{"pneumonia_bounding_boxes": {"pneumonia_bounding_box_1":"{"top_left_hand_corner": {"x":3, "y":3}, "bottom_right_hand_corner":{"x":7, "y":7}}}}
-6.	How to access the gpu 
-a.	Models can expect that a GPU will be available to run but it is optional for the model to actually utilize the GPU
-b.	Models must use the latest version of CUDA to access the gpu
-i.	If not, then the developers must provide the docker build from scratch in the documentation
+   4. Segmentation element
+      1. Return a DICOM table in JSON format
+         1. If there are multiple instances / frames in a study, how do we indicate which one the segmentation is on?
+      2. JSON example
+         1.	
+   5. Bounding Box element
+      1. Return a Bounding box: (top_left_hand_corner, bottom_right_hand_corner) two points to define rectangle  This should be represented in JSON as defined in DICOM supplement 219 ftp://medical.nema.org/medical/dicom/supps/Frozen/sup219_fz_JSONSR.pdf
+         1. each point is defined as 2 coordinates (x,y) where x is the first dimension corresponds to the horizontal offset, y is the second dimension corresponds to the vertical offset
+         2. For reference:  http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2
+      2. JSON example
+         1. {"pneumonia_bounding_boxes": {"pneumonia_bounding_box_1":"{"top_left_hand_corner": {"x":3, "y":3}, "bottom_right_hand_corner":{"x":7, "y":7}}}}
+6. How to access the gpu 
+   1. Models can expect that a GPU will be available to run but it is optional for the model to actually utilize the GPU
+   2. Models must use the latest version of CUDA to access the gpu
+      1. If not, then the developers must provide the docker build from scratch in the documentation
 
 # Model Evaluation
 
