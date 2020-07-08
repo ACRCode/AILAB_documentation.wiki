@@ -20,48 +20,48 @@ Evaluating AI models from multiple vendors/developers for the same Touch-AI use 
 When a user begins an evaluation of a model, AILab will first build the image and then run the container.  The following outlines Docker build and run requirements and suggestions.
 
 1. Provide a Manifest (ReadMe.md) that must contain the following. See appendix for a sample readme.md
-   a. How to build docker linux command line
-      i. Optional: How to build from scratch if there is a GitHub repo associated with the build
-ii.	Suggested base image: Debian slim
-iii.	Build-args
-1.	Include all in the readme
-2.	Suggestion: if you foresee needing to tweak any part of your model, make it a build argument so that the whole container does not need to be updated for a small fix
-b.	How to run docker linux command line
-i.	Mandatory Run-args – AILab will set and pass these arguments during run
-1.	Input data folder: string
-2.	Output data folder: string
-3.	Scratch folder: string
-4.	GPU: integer
-5.	Job ID: string
-6.	Report url: string
-ii.	Optional Run-args
-1.	Record all other run-args in the readme file – for example the model weights could be a file passed at run time
-2.	These must have a default value 
-c.	Filetype of expected input. Acceptable filetypes are
-i.	PNG
-ii.	DICOM
-iii.	NIFTI
-iv.	JPEG
-2.	Docker build Logging
-a.	Write to stdout, stderr
-3.	Size limitations
-a.	Remove any unnecessary packages etc.
-b.	Recommend using Debian slim as a base image to keep size down
-4.	Communication between the Docker container and the service
-a.	The container can POST JSON messages back to AILAB service using the report_url run argument provided by the service
-b.	Valid key value pairs
-i.	Mandatory 
-1.	‘jobId’: return the jobID used as a run argument
-ii.	Optional
-1.	‘jobStatus’: ‘running’, ‘complete’, ‘failure’
-a.	Note: sending jobStatus: failure will trigger the AILAB service to stop the container
-2.	‘jobProgress’: integer 0-100 indicating percentage of job completed
-c.	At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
-d.	Example JSONS
-i.	Progress update message
-1.	{'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}
-ii.	Job complete message
-1.	{'jobId':args.job_id, ‘jobStatus’:’complete’}
+   1. How to build docker linux command line
+      1. Optional: How to build from scratch if there is a GitHub repo associated with the build
+      2. Suggested base image: Debian slim
+      3. Build-args
+         1. Include all in the readme
+         2. Suggestion: if you foresee needing to tweak any part of your model, make it a build argument so that the whole container does not need to be updated for a small fix
+   2. How to run docker linux command line
+      1. Mandatory Run-args – AILab will set and pass these arguments during run
+         1. Input data folder: string
+         2. Output data folder: string
+         3. Scratch folder: string
+         4. GPU: integer
+         5. Job ID: string
+         6. Report url: string
+      2. Optional Run-args
+         1. Record all other run-args in the readme file – for example the model weights could be a file passed at run time
+         2. These must have a default value 
+   3. Include the filetype of the model's expected input. Acceptable filetypes are
+         1. PNG
+         2. DICOM
+         3. NIFTI
+         4. JPEG
+2. Docker build Logging
+   1. Write to stdout, stderr
+3. Size limitations
+   1. Remove any unnecessary packages etc.
+   2. Recommend using Debian slim as a base image to keep size down
+4. Communication between the Docker container and the service
+   1. The container can POST JSON messages back to AILAB service using the report_url run argument provided by the service
+   2. Valid key value pairs
+      1. Mandatory 
+         1. ‘jobId’: return the jobID used as a run argument
+      2. Optional
+         1. ‘jobStatus’: ‘running’, ‘complete’, ‘failure’
+            1. Note: sending jobStatus: failure will trigger the AILAB service to stop the container
+         2. ‘jobProgress’: integer 0-100 indicating percentage of job completed
+   3. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
+   4. Example JSONS
+      1. Progress update message
+         1. {'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}
+      2. Job complete message
+         1. {'jobId':args.job_id, ‘jobStatus’:’complete’}
 
 # Inference Model Standards
 
