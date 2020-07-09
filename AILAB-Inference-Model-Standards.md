@@ -8,7 +8,7 @@ The following may be updated with more functionality in the future.
 
 # Introduction
 
-The following standards detail how a model should be packaged in order to function within ACR’s AI-LAB framework.  The standards are in line with the [Integrating the Healthcare Enterprise (IHE) AI Workflow for Imaging (AIW-I) Technical Framework](https://www.ihe.net/resources/technical_frameworks/#radiology). AI-LAB expects all models to be packaged in a Docker container. 
+The following standards detail how a model should be packaged in order to function within ACR’s AI-LAB framework for inference and evaluation.  The standards are in line with the [Integrating the Healthcare Enterprise (IHE) AI Workflow for Imaging (AIW-I) Technical Framework](https://www.ihe.net/resources/technical_frameworks/#radiology). AI-LAB expects all models to be packaged in a Docker container. 
 
 Mandatory files:
 1.	Docker image 
@@ -17,7 +17,7 @@ Mandatory files:
 # Docker Standards
 
 Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-LAB uses Docker containers to run the model but requires the following content.
-When a user begins an evaluation of a model, AI-LAB will first build the image and then run the container.  The following outlines Docker build and run requirements and suggestions.
+When a user begins an evaluation of a model, AI-LAB will first build the image and then run the container.  The following outlines Docker build and run requirements along with best practices.  Additionally, the model manifest is in line with the [Open Application Model Specifications](https://oam.dev/).
 
 1. Provide a Manifest (ReadMe.md) that must contain the following: [Sample ReadMe.md](https://github.com/ACRCode/connect_documentation/blob/master/sample_readme.md)
    1. How to build docker linux command line
