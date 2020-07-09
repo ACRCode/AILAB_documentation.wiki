@@ -145,12 +145,7 @@ Once the container is running, the following outlines input and output formats, 
 
 # Model Evaluation
 
-After the container returns the output JSON, the following outlines how AILAB will evaluate the model’s performance on the input data set. 
-See model evaluation standards document
-
-https://acrconfluence.acr.org/pages/viewpage.action?spaceKey=MOON&title=Algorithm+Evaluation+Standards
-
-
+After the container returns the output JSON, the [AILAB Evaluation Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Evaluation-Standards) outlines how AILAB will evaluate the model’s performance on the data set. 
 
  
 ### Appendix
