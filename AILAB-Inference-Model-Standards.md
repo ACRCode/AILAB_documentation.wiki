@@ -86,6 +86,15 @@ Once the container is running, the following outlines input and output formats, 
          3. Column 2: ‘filepath’ (to series? Study? Image? Frame?)
 3. Data preprocessing
    1. Models can expect Connect will handle the following data validation and cleansing steps
+
+| Data Cleansing and Validation by AILAB  | Data Transformation by Model |
+| ------------- | ------------- |
+| Filtering studies by body part, exam type, filetype etc. | Resizing, compressing |
+| Image filetype transformations <ul><li>E.g. Dicom SR → NIFTI</li><li>E.g.DICOM → PNG</li></ul> | Normalization  |
+| Dataset validation <ul><li>Check filetype among all data</li><li>Check for missing or invalid annotations</li><li>Select relevant series or images</li></ul> | Flipping, rotating, scaling |
+| Anonymization  | Additional filtering, feature extraction  |
+| Splitting dataset into batches and compiling results (for storage purposes)  | Anything else |
+
       1. Filter studies by body part, exam type, filetype etc.
       2. Image filetype transformations
          1. Basic filetype transformations, AILAB does not guarantee a standard size or shape for any filetype
@@ -147,85 +156,5 @@ Once the container is running, the following outlines input and output formats, 
 
 After the container returns the output JSON, the [AILAB Evaluation Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Evaluation-Standards) outlines how AILAB will evaluate the model’s performance on the data set. 
 
- 
-### Appendix
-1.	JSON format
-https://acrconfluence.acr.org/display/MOON/Model+Output+JSON
-2.	Sample ReadMe.md
-apiVersion: core.oam.dev/v1alpha2
-kind: Component
-metadata:
-  name: example-aimodel-server
-spec:
-  workload:
-    apiVersion: core.oam.dev/v1alpha2
-    kind: Server
-    spec:
-      osType: linux
-      containers:
-      - name: my-aimodel-server
-        image: example/my-aimodel-server@sha256:72e996751fe42b2a0c1e6355730dc2751ccda50564fec929f76804a6365ef5ef
-        inputFiletype: DICOM
-        resources:
-          cpu:
-            required: 1.0
-          memory:
-            required: 100MB
-          gpu:
-            required: 1.0
-          volume:
-          - name: "inputVolume"
-            mountPath: run argument
-            accessMode: RO
-            sharingPolicy: Shared
-          - name: "ouputVolume"
-            mountPath: run argument
-            accessMode: RW
-            sharingPolicy: Shared
-          - name: "scratchVolume"
-            mountPath: run argument
-            accessMode: RW
-            sharingPolicy: Shared
-        ports:
-        - name: http
-          value: 8080
-        livenessProbe:
-          httpGet:
-            port: 8080
-            path: /healthz
-        readinessProbe:
-          httpGet:
-            port: 8080
-            path: /healthz
-        parameters:
-          - name: "gpu"
-            type: number
-            defaultValue: 0
-          - name: "reportUrl"
-            type: string
-            defaultValue: “http://foo.bar”
-          - name: "jobId"
-            type: string
-            defaultValue: “job0”
-          - name: "modelFilepath"
-            type: string
-            defaultValue: “model.pt”
 
-3.	Data preprocessing
-Data Cleansing and Validation by AILab	Data Transformation by Model
-i.	Filter studies by body part, exam type, filetype etc.
-ii.	Image filetype transformations
-1.	Dicom SR --> NIFTI
-2.	DICOM --> PNG
-iii.	Dataset validation
-3.	Checks filetype among all data
-4.	Check for missing / invalid annotations
-5.	Series / image selection
-iv.	Anonymization
-6.	On cloud 
-v.	Splitting dataset into batches and compiling results (for storage purposes)	vi.	Resizing, compressing
-vii.	Normalization
-viii.	Flipping, rotating, scaling
-ix.	Filtering (MGH filtered out breast implant studies) / feature extraction
-x.	Anything else
 
