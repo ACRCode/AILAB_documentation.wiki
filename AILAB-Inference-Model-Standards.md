@@ -59,9 +59,9 @@ When a user begins an evaluation of a model, AILab will first build the image an
    3. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
    4. Example JSONS
       1. Progress update message
-         1. {'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}
+         1. `{'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}`
       2. Job complete message
-         1. {'jobId':args.job_id, ‘jobStatus’:’complete’}
+         1. `{'jobId':args.job_id, ‘jobStatus’:’complete’}`
 
 # Inference Model Standards
 
@@ -127,15 +127,15 @@ Once the container is running, the following outlines input and output formats, 
    2. Classification element
       1. Return a probability distribution across classes
       2. JSON example
-         1. { "name" : "pneumonia_classification"
-        "output" : { "0" : 0, "1", 0.3, "2" : 0.7 }}
-         2. { "name" : "breast_density_classification"
-        "output" : { "1" : 0, "2", 0.3, "3" : 0.6, “4”: 0.1 }}
+         1. `{ "name" : "pneumonia_classification"
+        "output" : { "0" : 0, "1", 0.3, "2" : 0.7 }}`
+         2. `{ "name" : "breast_density_classification"
+        "output" : { "1" : 0, "2", 0.3, "3" : 0.6, “4”: 0.1 }}`
    3. Continuous element
       1. Return a floating point
       2. JSON example
-         1. { "name" : "pxs_score"
-        "output" : { 7.4 }}
+         1. `{ "name" : "pxs_score"
+        "output" : { 7.4 }}`
    4. Segmentation element
       1. Return a DICOM table in JSON format
          1. If there are multiple instances / frames in a study, how do we indicate which one the segmentation is on?
@@ -146,7 +146,7 @@ Once the container is running, the following outlines input and output formats, 
          1. each point is defined as 2 coordinates (x,y) where x is the first dimension corresponds to the horizontal offset, y is the second dimension corresponds to the vertical offset
          2. For reference:  http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2
       2. JSON example
-         1. {"pneumonia_bounding_boxes": {"pneumonia_bounding_box_1":"{"top_left_hand_corner": {"x":3, "y":3}, "bottom_right_hand_corner":{"x":7, "y":7}}}}
+         1. `{"pneumonia_bounding_boxes": {"pneumonia_bounding_box_1":"{"top_left_hand_corner": {"x":3, "y":3}, "bottom_right_hand_corner":{"x":7, "y":7}}}}`
 6. How to access the gpu 
    1. Models can expect that a GPU will be available to run but it is optional for the model to actually utilize the GPU
    2. Models must use the latest version of CUDA to access the gpu
