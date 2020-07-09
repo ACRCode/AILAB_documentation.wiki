@@ -8,7 +8,7 @@ The following may be updated with more functionality in the future.
 
 # Introduction
 
-The following standards detail how a model should be packaged in order to function within ACR’s AI-LAB framework.  The standards are in line with the Integrating the Healthcare Enterprise (IHE) AI Workflow for Imaging (AIW-I) Technical Framework ( https://www.ihe.net/resources/technical_frameworks/#radiology). AI-LAB expects all models to be packaged in a Docker container. 
+The following standards detail how a model should be packaged in order to function within ACR’s AI-LAB framework.  The standards are in line with the [Integrating the Healthcare Enterprise (IHE) AI Workflow for Imaging (AIW-I) Technical Framework](https://www.ihe.net/resources/technical_frameworks/#radiology). AI-LAB expects all models to be packaged in a Docker container. 
 
 Mandatory files:
 1.	Docker image 
