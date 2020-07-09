@@ -110,7 +110,6 @@ Once the container is running, the following outlines input and output formats, 
       1. AI-LAB defines an output JSON structure for models to structure their predictions, [AI-LAB Model Output JSON Structure](https://github.com/ACRCode/connect_documentation/blob/master/model_output.json).
       2. AI-LAB will provide a sample JSON specific to the use case
          1. [Sample pneumonia detection JSON](https://github.com/ACRCode/connect_documentation/blob/master/sample_pneumonia_detection_output.json)
-      3. See JSON structure for more detailed information
    2. Classification element
       1. Return a probability distribution across classes
       2. JSON example
