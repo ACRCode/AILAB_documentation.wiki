@@ -49,7 +49,13 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
    2. Recommend using Debian slim as a base image to keep size down
 4. Communication between the Docker container and the service
    1. The container can POST JSON messages back to AI-LAB service using the report_url run argument provided by the service
-   2. Valid key value pairs
+   2. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
+   3. Example JSONS
+      1. Progress update message
+         1. `{'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}`
+      2. Job complete message
+         1. `{'jobId':args.job_id, ‘jobStatus’:’complete’}`
+   4. Valid key value pairs
 
 | Key  | Description |
 | ------------- | ------------- |
@@ -57,19 +63,7 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
 | `jobStatus` | Optional, valid values <ul><li>`running` triggers AI-LAB service to continue to wait</li><li>`complete` triggers AI-LAB service to copy the contents of the output folder and stop the container</li><li>`failure` triggers AI-LAB service to stop the container</li></ul>  |
 | `jobProgress` | Optional, integer 0-100 indicating percentage of job completed |
 
-      1. Mandatory 
-         1. ‘jobId’: return the jobID used as a run argument
-      2. Optional
-         1. ‘jobStatus’: ‘running’, ‘complete’, ‘failure’
-            1. Note: sending jobStatus: failure will trigger the AI-LAB service to stop the container
-         2. ‘jobProgress’: integer 0-100 indicating percentage of job completed
-   3. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
-   4. Example JSONS
-      1. Progress update message
-         1. `{'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}`
-      2. Job complete message
-         1. `{'jobId':args.job_id, ‘jobStatus’:’complete’}`
-
+    
 # Inference Model Standards
 
 Once the container is running, the following outlines input and output formats, and run requirements. 
@@ -92,7 +86,7 @@ Once the container is running, the following outlines input and output formats, 
          2. Column 1: ‘StudyInstanceUID’
          3. Column 2: ‘filepath’ (to series? Study? Image? Frame?)
 3. Data preprocessing
-   1. Models can expect Connect will handle the following data validation and cleansing steps
+   1. Models can expect Connect will handle certain data cleansing and validation processes but other data preprocessing must be handled within the container.
 
 | Data Cleansing and Validation by AI-LAB  | Data Transformation by Model |
 | ------------- | ------------- |
@@ -102,23 +96,7 @@ Once the container is running, the following outlines input and output formats, 
 | Anonymization  | Additional filtering, feature extraction  |
 | Splitting dataset into batches and compiling results (for storage purposes)  | Anything else |
 
-      1. Filter studies by body part, exam type, filetype etc.
-      2. Image filetype transformations
-         1. Basic filetype transformations, AILAB does not guarantee a standard size or shape for any filetype
-         2. E.g. Dicom SR --> NIFTI
-         3. E.g. DICOM --> PNG
-      3. Dataset validation
-         1. Checks filetype among all data
-         2. Check for missing / invalid annotations
-         3. Series / image selection
-      4. Deidentification (if necessary)
-      5. Splitting dataset into batches and compiling results (for storage purposes)
-   2. Any other data transformations (like the ones listed below) must be handled within the container
-      1. Resizing, compressing
-      2. Normalization
-      3. Flipping, rotating, scaling
-      4. Filtering / feature extraction
-   3. While AI-LAB will handle data validation and cleansing, we expect the data will not be perfectly formatted at every facility. We strongly recommend using try catch statements during data preprocessing to prevent one weird data point from crashing the entire container.
+   2. While AI-LAB will handle data validation and cleansing, we expect the data will not be perfectly formatted at every facility. We strongly recommend using try catch statements during data preprocessing to prevent one weird data point from crashing the entire container.
       1. Log count of studies successfully processed and count of failures with filepaths and types of errors
    4. Transforming data
       1. Save any temporary data to scratch folder
@@ -129,8 +107,10 @@ Once the container is running, the following outlines input and output formats, 
       1. H7 file, pt file etc.
 5. Data Output
    1. Return raw predictions as JSONs and AI-LAB will run the evaluation metrics
-      1. AI-LAB will provide a sample JSON specific to the use case
-      2. See JSON structure for more detailed information
+      1. AI-LAB defines an output JSON structure for models to structure their predictions, [AI-LAB Model Output JSON Structure](https://github.com/ACRCode/connect_documentation/blob/master/model_output.json).
+      2. AI-LAB will provide a sample JSON specific to the use case
+         1. [Sample pneumonia detection JSON](https://github.com/ACRCode/connect_documentation/blob/master/sample_pneumonia_detection_output.json)
+      3. See JSON structure for more detailed information
    2. Classification element
       1. Return a probability distribution across classes
       2. JSON example
@@ -161,7 +141,7 @@ Once the container is running, the following outlines input and output formats, 
 
 # Model Evaluation
 
-After the container returns the output JSON, the [AI-LAB Evaluation Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Evaluation-Standards) outlines how AI-LAB will evaluate the model’s performance on the data set. 
+After the container returns the output JSON, AI-LAB will evaluate the model’s performance on the data set by following the standards outlined in [AI-LAB Evaluation Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Evaluation-Standards). 
 
 
 
