@@ -50,6 +50,13 @@ When a user begins an evaluation of a model, AILab will first build the image an
 4. Communication between the Docker container and the service
    1. The container can POST JSON messages back to AILAB service using the report_url run argument provided by the service
    2. Valid key value pairs
+
+| Key  | Description |
+| ------------- | ------------- |
+| `jobId` | Mandatory, return the jobID passed as an argument |
+| `jobStatus` | Optional, valid values <ul><li>`running` triggers AILAB service to continue to wait</li><li>`complete` triggers AILAB service to copy the contents of the output folder and stop the container</li><li>`failure` triggers AILAB service to stop the container</li></ul>  |
+| `jobProgress` | Optional, integer 0-100 indicating percentage of job completed |
+
       1. Mandatory 
          1. ‘jobId’: return the jobID used as a run argument
       2. Optional
