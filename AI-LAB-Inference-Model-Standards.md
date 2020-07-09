@@ -8,7 +8,7 @@ The following may be updated with more functionality in the future.
 
 # Introduction
 
-The following standards detail how a model should be packaged in order to function within ACR’s AILab framework.  The standards are in line with the Integrating the Healthcare Enterprise (IHE) AI Workflow for Imaging (AIW-I) Technical Framework ( https://www.ihe.net/resources/technical_frameworks/#radiology). AILab expects all models to be packaged in a Docker container. 
+The following standards detail how a model should be packaged in order to function within ACR’s AI-LAB framework.  The standards are in line with the Integrating the Healthcare Enterprise (IHE) AI Workflow for Imaging (AIW-I) Technical Framework ( https://www.ihe.net/resources/technical_frameworks/#radiology). AI-LAB expects all models to be packaged in a Docker container. 
 
 Mandatory files:
 1.	Docker image 
@@ -16,8 +16,8 @@ Mandatory files:
 
 # Docker Standards
 
-Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-Lab uses Docker containers to run the model but requires the following content.
-When a user begins an evaluation of a model, AILab will first build the image and then run the container.  The following outlines Docker build and run requirements and suggestions.
+Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-LAB uses Docker containers to run the model but requires the following content.
+When a user begins an evaluation of a model, AI-LAB will first build the image and then run the container.  The following outlines Docker build and run requirements and suggestions.
 
 1. Provide a Manifest (ReadMe.md) that must contain the following: [Sample ReadMe.md](https://github.com/ACRCode/connect_documentation/blob/master/sample_readme.md)
    1. How to build docker linux command line
@@ -27,7 +27,7 @@ When a user begins an evaluation of a model, AILab will first build the image an
          1. Include all in the readme
          2. Suggestion: if you foresee needing to tweak any part of your model, make it a build argument so that the whole container does not need to be updated for a small fix
    2. How to run docker linux command line
-      1. Mandatory Run-args – AILab will set and pass these arguments during run
+      1. Mandatory Run-args – AI-LAB will set and pass these arguments during run
          1. Input data folder: string
          2. Output data folder: string
          3. Scratch folder: string
@@ -48,20 +48,20 @@ When a user begins an evaluation of a model, AILab will first build the image an
    1. Remove any unnecessary packages etc.
    2. Recommend using Debian slim as a base image to keep size down
 4. Communication between the Docker container and the service
-   1. The container can POST JSON messages back to AILAB service using the report_url run argument provided by the service
+   1. The container can POST JSON messages back to AI-LAB service using the report_url run argument provided by the service
    2. Valid key value pairs
 
 | Key  | Description |
 | ------------- | ------------- |
 | `jobId` | Mandatory, return the jobID passed as an argument |
-| `jobStatus` | Optional, valid values <ul><li>`running` triggers AILAB service to continue to wait</li><li>`complete` triggers AILAB service to copy the contents of the output folder and stop the container</li><li>`failure` triggers AILAB service to stop the container</li></ul>  |
+| `jobStatus` | Optional, valid values <ul><li>`running` triggers AI-LAB service to continue to wait</li><li>`complete` triggers AI-LAB service to copy the contents of the output folder and stop the container</li><li>`failure` triggers AI-LAB service to stop the container</li></ul>  |
 | `jobProgress` | Optional, integer 0-100 indicating percentage of job completed |
 
       1. Mandatory 
          1. ‘jobId’: return the jobID used as a run argument
       2. Optional
          1. ‘jobStatus’: ‘running’, ‘complete’, ‘failure’
-            1. Note: sending jobStatus: failure will trigger the AILAB service to stop the container
+            1. Note: sending jobStatus: failure will trigger the AI-LAB service to stop the container
          2. ‘jobProgress’: integer 0-100 indicating percentage of job completed
    3. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
    4. Example JSONS
@@ -84,7 +84,7 @@ Once the container is running, the following outlines input and output formats, 
    1. All files will be located in the input data folder
    2. The input data folder will have a CSV file with filepaths to studies
       1. ‘input.csv’
-      2. AILAB will take care of choosing which series/images to send as input
+      2. AI-LAB will take care of choosing which series/images to send as input
       3. All data in the input folder will match the filetype of expected input indicated in the readme.me
       4. Each study will have a unique StudyInstanceUID. However, there may be multiple rows in the CSV if a study has more than one file associated with it. 
       5. CSV format
@@ -94,7 +94,7 @@ Once the container is running, the following outlines input and output formats, 
 3. Data preprocessing
    1. Models can expect Connect will handle the following data validation and cleansing steps
 
-| Data Cleansing and Validation by AILAB  | Data Transformation by Model |
+| Data Cleansing and Validation by AI-LAB  | Data Transformation by Model |
 | ------------- | ------------- |
 | Filtering studies by body part, exam type, filetype etc. | Resizing, compressing |
 | Image filetype transformations <ul><li>E.g. Dicom SR → NIFTI</li><li>E.g.DICOM → PNG</li></ul> | Normalization  |
@@ -118,7 +118,7 @@ Once the container is running, the following outlines input and output formats, 
       2. Normalization
       3. Flipping, rotating, scaling
       4. Filtering / feature extraction
-   3. While AILab will handle data validation and cleansing, we expect the data will not be perfectly formatted at every facility. We strongly recommend using try catch statements during data preprocessing to prevent one weird data point from crashing the entire container.
+   3. While AI-LAB will handle data validation and cleansing, we expect the data will not be perfectly formatted at every facility. We strongly recommend using try catch statements during data preprocessing to prevent one weird data point from crashing the entire container.
       1. Log count of studies successfully processed and count of failures with filepaths and types of errors
    4. Transforming data
       1. Save any temporary data to scratch folder
@@ -128,8 +128,8 @@ Once the container is running, the following outlines input and output formats, 
    1. Recommendation: The model weights can be an input to the container so that it’s easier to update and train in the future without having to update the docker
       1. H7 file, pt file etc.
 5. Data Output
-   1. Return raw predictions as JSONs and ACR will run the evaluation metrics
-      1. ACR will provide a sample JSON specific to the use case
+   1. Return raw predictions as JSONs and AI-LAB will run the evaluation metrics
+      1. AI-LAB will provide a sample JSON specific to the use case
       2. See JSON structure for more detailed information
    2. Classification element
       1. Return a probability distribution across classes
@@ -155,13 +155,13 @@ Once the container is running, the following outlines input and output formats, 
       2. JSON example
          1. `{"pneumonia_bounding_boxes": {"pneumonia_bounding_box_1":"{"top_left_hand_corner": {"x":3, "y":3}, "bottom_right_hand_corner":{"x":7, "y":7}}}}`
 6. How to access the gpu 
-   1. Models can expect that a GPU will be available to run but it is optional for the model to actually utilize the GPU
-   2. Models must use the latest version of CUDA to access the gpu
-      1. If not, then the developers must provide the docker build from scratch in the documentation
+   1. Models can expect that a GPU will be available to run but it is optional for the model to actually utilize the GPU.
+   2. Models must use the latest version of CUDA to access the gpu.
+      1. If not, then the developers must provide the docker build from scratch in the documentation.
 
 # Model Evaluation
 
-After the container returns the output JSON, the [AILAB Evaluation Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Evaluation-Standards) outlines how AILAB will evaluate the model’s performance on the data set. 
+After the container returns the output JSON, the [AI-LAB Evaluation Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Evaluation-Standards) outlines how AI-LAB will evaluate the model’s performance on the data set. 
 
 
 
