@@ -19,7 +19,7 @@ Mandatory files:
 Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-Lab uses Docker containers to run the model but requires the following content.
 When a user begins an evaluation of a model, AILab will first build the image and then run the container.  The following outlines Docker build and run requirements and suggestions.
 
-1. Provide a Manifest (ReadMe.md) that must contain the following. See appendix for a sample readme.md
+1. Provide a Manifest (ReadMe.md) that must contain the following: [Sample ReadMe.md](https://github.com/ACRCode/connect_documentation/blob/master/sample_readme.md)
    1. How to build docker linux command line
       1. Optional: How to build from scratch if there is a GitHub repo associated with the build
       2. Suggested base image: Debian slim
