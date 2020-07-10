@@ -29,18 +29,29 @@
 
 
 
-| Key  | Description and Valid Values|
-| ------------- | ------------- |
-| `usecase` | Mandatory, provided by AI-LAB |
-| `modelName` | Mandatory, uniquely identifies the model and the model name will be displayed to the user |
-| `studyInstanceUIDs` | Mandatory, beginning of studies list |
+| Element | Type | Description and Valid Values|
+| ------------- | ------------- | ------------- |
+| `usecase` | string |Mandatory, provided by AI-LAB |
+| `modelName` | string |Mandatory, uniquely identifies the model and the model name will be displayed to the user |
+| `studyInstanceUIDs` | string | Mandatory, beginning of studies list |
 
 studyInstanceUIDs group
 
-| Key  | Description and Valid Values|
-| ------------- | ------------- |
-| `studyInstanceUID` | Mandatory, provided by AI-LAB in 'input.csv' |
-| `classificationOutput` | Optional, beginning of classification predictions for specified study Instance UID |
-| `continuousOutput` | Optional, beginning of continuous predictions for given study Instance UID|
-| `boundingBoxOutput` | Optional, beginning of bounding box predictions for given study Instance UID|
-| `segmentationOutput` | Optional, beginning of segmentation predictions for given study Instance UID|
+| Element | Type | Description and Valid Values|
+| ------------- | ------------- | ------------- |
+| `studyInstanceUID` | string | Mandatory, provided by AI-LAB in 'input.csv' |
+| `classificationOutput` | string |Optional, beginning of classification predictions for specified study Instance UID |
+| `continuousOutput` | string | Optional, beginning of continuous predictions for given study Instance UID|
+| `boundingBoxOutput` | string | Optional, beginning of bounding box predictions for given study Instance UID|
+| `segmentationOutput` | string | Optional, beginning of segmentation predictions for given study Instance UID|
+
+
+classificationOutput group
+
+| Element | Type | Description and Valid Values|
+| ------------- | ------------- | ------------- |
+| `key` | string | Mandatory, provided by AI-LAB in sample JSON |
+| `frameNumber` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| Key class value (for example, `present`) | number | Optional, return a number between 0 and 1 indicating the probability of the study being in this class. Repeat for each Key class value. |
+
+
