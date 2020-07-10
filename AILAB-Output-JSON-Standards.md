@@ -64,4 +64,20 @@ continuousOutput group
 | `output` | number | Optional, return a number indicating the prediction for the specified continuous key |
 
 
+boundingBoxOutput group
+
+| Element | Type | Description and Valid Values|
+| ------------- | ------------- | ------------- |
+| `key` | string | Mandatory, provided by AI-LAB in sample JSON |
+| `frameNumber` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| `output` | number | Optional, return a number indicating the prediction for the specified continuous key |
+
+segmentationOutput group
+
+| Element | Type | Description and Valid Values|
+| ------------- | ------------- | ------------- |
+| `key` | string | Mandatory, provided by AI-LAB in sample JSON |
+| `frameNumber` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| `segmentNumber` | number | Optional, identifies the segment number to which the prediction applies. Required if there are multiple segmentation predictions for the same studyInstanceUID. The first segment is segment number 1 and segment numbers should increase monotonically. |
+| `output` | string | Optional, return a number indicating the prediction for the specified continuous key |
 
