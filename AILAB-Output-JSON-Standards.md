@@ -26,3 +26,21 @@
          2. For reference:  http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2
       2. JSON example
          1. `{"pneumonia_bounding_boxes": {"pneumonia_bounding_box_1":"{"top_left_hand_corner": {"x":3, "y":3}, "bottom_right_hand_corner":{"x":7, "y":7}}}}`
+
+
+
+| Key  | Description and Valid Values|
+| ------------- | ------------- |
+| `usecase` | Mandatory, provided by AI-LAB |
+| `modelName` | Mandatory, uniquely identifies the model and the model name will be displayed to the user |
+| `studyInstanceUIDs` | Mandatory, beginning of studies list |
+
+studyInstanceUIDs group
+
+| Key  | Description and Valid Values|
+| ------------- | ------------- |
+| `studyInstanceUID` | Mandatory, provided by AI-LAB in 'input.csv' |
+| `classificationOutput` | Optional, beginning of classification predictions for specified study Instance UID |
+| `continuousOutput` | Optional, beginning of continuous predictions for given study Instance UID|
+| `boundingBoxOutput` | Optional, beginning of bounding box predictions for given study Instance UID|
+| `segmentationOutput` | Optional, beginning of segmentation predictions for given study Instance UID|
