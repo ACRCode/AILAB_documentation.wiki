@@ -1,30 +1,42 @@
 Assumptions:
+1. Algorithms are supervised
+2. Predicted values are directly compared to ground-truth values
+3. If the model has multiple outputs, each output will have it’s own evaluation
 
-Algorithms are supervised
-Predicted values are directly compared to ground-truth values
-If the model has multiple outputs, each output will have it’s own evaluation
-1.    Classification
-Confusion matrix
+## Evaluation metrics by element type
 
-Kappa scores
- po= observed agreement,  pe = probability of chance agreement
-Standard Kappa
+### 1. Classification element metrics
+1. Default metrics
+   1. Confusion matrix
+   2. Linear Kappa score
+2. Optional metrics
+   1. AUROC, sensitivity, specificity
+   2. AUPRC, precision, recall, F1 score
+   3. Weighted quadratic Kappa score
 
-Weighted kappa – treats disagreements differently
-Assign a weight to cells off the diagonal
-g. 1 off is x1, 2 off diagonal x2 etc.
-AUC score, Precision, Recall
-Good metric for 2 class
-Multiclass: have to do it for each class, becomes 1 vs everything else, somewhat controversial
-2.    Segmentation
-Mean Dice coefficient
+### 2. Continuous element metrics
+1. Default metrics
+   1. Mean squared error
+   2. Mean absolute error
+   3. Scatter plot of ground truth vs. prediction with x=y line as reference
+2. Optional metrics
+   1. Root-mean-squared error
+   2. R squared
 
-Histogram of dice
-3.    Regression
-Scatter plot with x=y line drawn
+### 3. Bounding box element metrics
+1. Default metrics
+   1. Mean dice coefficient
+   2. Scatter plot of ground truth vs. prediction with x=y line as reference
+2. Optional metrics
+   1. Histogram of dice coefficients
+   2. Mean intersection over union
 
-RMSE
-Square root of mean square error, no set range
-Can be normalized using the mean but it’s not consistent in literature
-R2
-Range from 0 to 1 so it is consistent
+### 4. Segmentation element metrics
+1. Default metrics
+   1. Mean dice coefficient
+   2. Scatter plot of ground truth vs. prediction volumes with x=y line as reference
+2. Optional metrics
+   1. Histogram of dice coefficients
+   2. Mean intersection over union
+   3. Bland-Altman plot of predicted vs. ground truth volume
+   4. Histogram of volumes for missed vs. detected segmentations
