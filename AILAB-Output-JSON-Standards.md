@@ -19,9 +19,9 @@ The following may be updated with more functionality over time.
 | ------------- | ------------- | ------------- |
 | `usecase` | string |Mandatory, provided by AI-LAB |
 | `modelName` | string |Mandatory, uniquely identifies the model and the model name will be displayed to the user |
-| `studyInstanceUIDs` | string | Mandatory, beginning of studies list |
+| `studies` | string | Mandatory, beginning of studies list |
 
-studyInstanceUIDs group
+studies group
 
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
