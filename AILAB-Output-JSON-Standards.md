@@ -37,7 +37,7 @@ classificationOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `frameNumber` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| `sopInstanceUID` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
 | `output` | string | Optional, beginning of classification predictions for specified key |
 | Key class value (for example, `present`) | number | Optional, return a number between 0 and 1 indicating the probability of the study being in this class. Repeat for each Key class value. If the sum of all Key class values for the specified classification key does not sum to 1, AI-LAB will normalize the values until the sum is exactly 1.|
 
