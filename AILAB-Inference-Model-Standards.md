@@ -36,7 +36,7 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
          2. DICOM
          3. NIFTI
          4. JPEG
-         5. Note: AILAB currently requires that for any use case involving pixel level predictions, bounding boxes, segmentations for example, the models may only accept DICOM or NIFIT file types as inputs. AILAB does not support PNGs or JPEGs for pixel level predictions.
+         5. Note: AI-LAB currently requires that for any use case involving pixel level predictions, bounding boxes, segmentations for example, the models may only accept DICOM or NIFIT file types as inputs. AILAB does not support PNGs or JPEGs for pixel level predictions.
 2. Docker build Logging
    1. Write to stdout, stderr
 3. Size limitations
