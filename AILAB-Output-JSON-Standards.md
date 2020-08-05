@@ -37,7 +37,8 @@ classificationOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `sopInstanceUID` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| `seriesInstanceUID` | number | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series.|
+| `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `output` | string | Optional, beginning of classification predictions for specified key |
 | Key class value (for example, `present`) | number | Optional, return a number between 0 and 1 indicating the probability of the study being in this class. Repeat for each Key class value. If the sum of all Key class values for the specified classification key does not sum to 1, AI-LAB will normalize the values until the sum is exactly 1.|
 
@@ -46,7 +47,8 @@ continuousOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `frameNumber` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| `seriesInstanceUID` | number | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series.|
+| `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `output` | number | Optional, return a number indicating the prediction for the specified continuous key |
 
 
@@ -55,7 +57,8 @@ boundingBoxOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `frameNumber` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| `seriesInstanceUID` | number | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series.|
+| `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `output` | string | Optional, beginning of bounding box predictions for specified key and frame if present. The box is a rectangle defined by two points, top left hand corner and bottom right hand corner.  See [DICOM Information Object Definitions](http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2) for more information regarding the coordinate standards.|
 | `topLeftHandCorner` | string | Optional, define the x and y coordinates for the top left hand corner of the box. |
 | `bottomRightHandCorner` | string | Optional, define the x and y coordinates for the bottom right hand corner of the box. The coordinate values must be greater than or equal to the coordinate values of the `topLeftHandCorner`.|
@@ -68,7 +71,8 @@ segmentationOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `frameNumber` | number | Optional, identifies the frame number within the SOP instance to which the reference applies. The first frame is frame number 1. If absent, the annotation will be applied to all frames.|
+| `seriesInstanceUID` | number | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series.|
+| `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `segmentNumber` | number | Optional, identifies the segment number to which the prediction applies. Required if there are multiple segmentation predictions for the same studyInstanceUID. The first segment is segment number 1 and segment numbers should increase monotonically. |
 | `output` | string | Optional, return a table with the same shape as the original image. Each element in the table is a number and represents the segmentation for the corresponding pixel. See [DICOM Information Object Definitions](http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2) for more information regarding the coordinate standards.|
 
