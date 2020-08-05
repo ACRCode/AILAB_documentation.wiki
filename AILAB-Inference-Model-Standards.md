@@ -113,4 +113,8 @@ Once the container is running, the following outlines input and output formats, 
 After the container returns the output JSON, AI-LAB will evaluate the model’s performance on the data set by following the standards outlined in [AI-LAB Evaluation Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Evaluation-Standards). 
 
 
+## Sample Implementation
+
+See the [random classifier model](https://github.com/ACRCode/AILAB_documentation/tree/master/random_classifier) for a simple implementation of the standards.
+
 
