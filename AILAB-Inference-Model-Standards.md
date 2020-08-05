@@ -22,15 +22,16 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
          2. Suggestion: if you foresee needing to tweak any part of your model, make it a build argument so that the whole container does not need to be updated for a small fix
    2. How to run docker linux command line
       1. Mandatory Run-args – AI-LAB will set and pass these arguments during run
-         1. Input data folder: string
-         2. Output data folder: string
-         3. Scratch folder: string
-         4. GPU: integer
-         5. Job ID: string
-         6. Report url: string
+         1. GPU: integer
+         2. Job ID: string
+         3. Report url: string
       2. Optional Run-args
          1. Record all other run-args in the readme file – for example the model weights could be a file passed at run time
          2. These must have a default value 
+      3. Mandatory volume mounts
+         1. Input data folder: RO
+         2. Output data folder: RW
+         3. Scratch folder: RW
    3. Include the filetype of the model's expected input. Acceptable filetypes are
          1. PNG
          2. DICOM
