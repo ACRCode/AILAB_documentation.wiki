@@ -79,7 +79,7 @@ Once the container is running, the following outlines input and output formats, 
       4. Each study will have a unique StudyInstanceUID. However, there may be multiple rows in the CSV if a study has more than one file associated with it. 
       5. CSV format
          1. Row 1: headers with column names
-         2. Column 1: ‘StudyInstanceUID’
+         2. Column 1: ‘studyInstanceUID’
          3. Column 2: ‘filepath’ (to series? Study? Image? Frame?)
 3. Data preprocessing
    1. Models can expect Connect will handle certain data cleansing and validation processes but other data preprocessing must be handled within the container.
