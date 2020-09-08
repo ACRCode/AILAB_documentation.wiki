@@ -38,6 +38,12 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
          3. NIFTI
          4. JPEG
          5. Note: AI-LAB currently requires that for any use case involving pixel level predictions, bounding boxes, segmentations for example, the models may only accept DICOM or NIFIT file types as inputs. AILAB does not support PNGs or JPEGs for pixel level predictions.
+   4. Include optional information for the evaluation metrics calculation
+         1. Optional: Two-class classification element threshold
+            1. Default value is 0.5
+            2. Use the element `key`+`_threshold` as the field.
+            3. Indicate a number between 0 and 1 that will serve as the threshold for the positive class. If probability of positive class is greater than or equal to the threshold, then classify as positive class. Else, classify as negative class.
+         2. Additional optional fields will be added as needed.
 2. Docker build Logging
    1. Write to stdout, stderr
 3. Size limitations
