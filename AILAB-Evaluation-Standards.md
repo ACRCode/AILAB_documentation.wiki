@@ -26,7 +26,7 @@ Assumptions:
 ### 3. Bounding box element metrics
 1. Default metrics
    1. Mean dice coefficient
-   2. Scatter plot of ground truth vs. prediction with x=y line as reference
+   2. Scatter plot of ground truth vs. prediction volumes with x=y line as reference
 2. Optional metrics
    1. Histogram of dice coefficients
    2. Mean intersection over union
