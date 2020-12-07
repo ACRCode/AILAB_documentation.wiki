@@ -9,10 +9,10 @@ Assumptions:
 1. Default metrics
    1. Confusion matrix
    2. Linear Kappa score
+   3. AUROC, sensitivity, specificity (for binary classification)
 2. Optional metrics
-   1. AUROC, sensitivity, specificity
-   2. AUPRC, precision, recall, F1 score
-   3. Weighted quadratic Kappa score
+   1. AUPRC, precision, recall, F1 score
+   2. Weighted quadratic Kappa score
 
 ### 2. Continuous element metrics
 1. Default metrics
@@ -27,9 +27,10 @@ Assumptions:
 1. Default metrics
    1. Mean dice coefficient
    2. Scatter plot of ground truth vs. prediction volumes with x=y line as reference
+   3. Mean intersection over union
+   4. Mean average precision
 2. Optional metrics
    1. Histogram of dice coefficients
-   2. Mean intersection over union
 
 ### 4. Segmentation element metrics
 1. Default metrics
