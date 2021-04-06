@@ -33,11 +33,10 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
          2. Output data folder: RW
          3. Scratch folder: RW
    3. Include the filetype of the model's expected input. Acceptable filetypes are
-         1. PNG
-         2. DICOM
-         3. NIFTI
-         4. JPEG
-         5. Note: AI-LAB currently requires that for any use case involving pixel level predictions, bounding boxes, segmentations for example, the models may only accept DICOM or NIFIT file types as inputs. AILAB does not support PNGs or JPEGs for pixel level predictions.
+         1. DICOM
+            1. Note: AI-LAB currently requires that for any use case involving pixel level predictions, bounding boxes, segmentations for example, the models may only accept DICOM file types as inputs. AI-LAB does not support PNGs or JPEGs for pixel level predictions.
+         2. PNG
+         3. JPEG
    4. Include optional information for the evaluation metrics calculation
          1. Optional: Two-class classification element threshold
             1. Default value is 0.5
