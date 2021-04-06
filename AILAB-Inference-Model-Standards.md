@@ -73,8 +73,7 @@ Once the container is running, the following outlines input and output formats, 
 
 1. Logging
    1. The build logs should be different from the running container’s logs.
-   2. Create a log file where errors are logged in the output data folder
-      1. Unique name = modelname_timestamp.log
+   2. All container runtime output should be captured and stored in `{OUTPUT_VOLUME}/modelname_timestamp.log` file. You can redirect stderr and stdout.
    3. When writing to the log file, always log timestamp, image filepath, type of error
    4. Continue running if error is not fatal
 2. Data input
