@@ -3,7 +3,7 @@ The following may be updated with more functionality over time.
 # AI-LAB Model Output JSON Standards
 
    1. Models should return raw predictions as JSONs and AI-LAB will run the evaluation metrics
-      1. The JSON should be saved as `outputFolder\output.json`
+      1. The JSON should be saved as `{OUTPUT_VOLUME}/output.json`
       2. AI-LAB will provide a sample JSON specific to the use case
          1. [Sample pneumonia detection JSON](https://github.com/ACRCode/connect_documentation/blob/master/sample_pneumonia_detection_output.json)
    2. All studies will be shown to the user in one of three categories; success, failure, and unknown.
