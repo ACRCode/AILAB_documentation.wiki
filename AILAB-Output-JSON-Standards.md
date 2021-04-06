@@ -54,7 +54,7 @@ classificationOutput group
 | `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is a the instance level.|
 | `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `output` | object | Optional, beginning of classification predictions for specified key. Set to `NULL` to indicate unknown. |
-| Key class value (for example, `present`) | number | Optional, return a number between 0 and 1 indicating the probability of the study being in this class. Repeat for each Key class value. If the sum of all Key class values for the specified classification key does not sum to 1, AI-LAB will normalize the values until the sum is exactly 1.|
+| Key class value (for example, `present`) | number | Optional, return a number between 0 and 1 indicating the probability of the study being in this class. Repeat for each Key class value.|
 
 continuousOutput group
 
