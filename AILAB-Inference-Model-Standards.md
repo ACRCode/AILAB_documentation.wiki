@@ -51,14 +51,15 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
    1. Remove any unnecessary packages etc.
    2. Recommend using Debian slim as a base image to keep size down
 4. Communication between the Docker container and the service
-   1. The container can POST JSON messages back to AI-LAB service using the report_url run argument provided by the service
-   2. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
-   3. Example JSONS
+   1. The container can POST JSON messages back to AI-LAB service using the report_url run argument provided by the service.
+   2. If the reportUrl provided is either unreachable or returning a non-200 status, the container should continue. AI-LAB will stop the container if there are any problems.
+   3. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
+   4. Example JSONS
       1. Progress update message
          1. `{'jobId':args.job_id, ‘jobStatus’:’running’, ‘jobProgress’:5}`
       2. Job complete message
          1. `{'jobId':args.job_id, ‘jobStatus’:’complete’}`
-   4. Valid key value pairs
+   5. Valid key value pairs
 
 | Key  | Description |
 | ------------- | ------------- |
@@ -77,16 +78,17 @@ Once the container is running, the following outlines input and output formats, 
    3. When writing to the log file, always log timestamp, image filepath, type of error
    4. Continue running if error is not fatal
 2. Data input
-   1. All files will be located in the input data folder
-   2. The input data folder will have a CSV file with filepaths to studies
-      1. ‘input.csv’
-      2. AI-LAB will take care of choosing which series/images to send as input
-      3. All data in the input folder will match the filetype of expected input indicated in the readme.me
+   1. All files will be mounted to the input data folder.
+   2. The input data folder will have a CSV file with filepaths to studies. The filepaths are absolute that reference folders on the volume mount.
+      1. `{INPUT_VOLUME}/input.csv`
+      2. AI-LAB will take care of choosing which series/images to send as input.
+      3. All data in the input folder will match the filetype of expected input indicated in the readme.txt.
       4. Each study will have a unique StudyInstanceUID. However, there may be multiple rows in the CSV if a study has more than one file associated with it. 
       5. CSV format
          1. Row 1: headers with column names
-         2. Column 1: ‘studyInstanceUID’
-         3. Column 2: ‘filepath’ (to series? Study? Image? Frame?)
+         2. Column 1: `studyInstanceUID`
+         3. Column 2: `filepath` (to instance level)
+
 3. Data preprocessing
    1. Models can expect Connect will handle certain data cleansing and validation processes but other data preprocessing must be handled within the container.
 
