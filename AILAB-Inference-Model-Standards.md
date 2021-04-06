@@ -110,9 +110,10 @@ Once the container is running, the following outlines input and output formats, 
       1. H7 file, pt file etc.
 5. Data Output
    1. Return raw predictions as JSONs and AI-LAB will run the evaluation metrics. See the [AI-LAB Output JSON Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Output-JSON-Standards).
-6. How to access the gpu 
-   1. Models can expect that a GPU will be available to run but it is optional for the model to actually utilize the GPU.
-   2. Models must use the latest version of CUDA to access the gpu.
+6. How to access the GPU
+   1. There may be a GPU available to utilize but it is optional for the model to actually use the GPU.
+      1. If a GPU is available, then the GPU run argument will be set to an integer indicating which GPU to use.
+   2. Models must use the latest version of CUDA to access the GPU.
       1. If not, then the developers must provide the docker build from scratch in the documentation.
 
 # Model Evaluation
