@@ -10,7 +10,7 @@ Mandatory files:
 
 # Docker Standards
 
-Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-LAB uses Docker containers to run the model but requires the following content.
+Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-LAB uses Docker containers to run the model and requires the following standards.
 When a user begins an evaluation of a model, AI-LAB will first build the image and then run the container.  The following outlines Docker build and run requirements along with best practices.  Additionally, the model manifest is in line with the [Open Application Model Specifications](https://oam.dev/).
 
 1. Provide a Manifest (ReadMe.md) that must contain the following: [Sample ReadMe.md](https://github.com/ACRCode/AILAB_documentation/blob/master/sample_readme.txt)
