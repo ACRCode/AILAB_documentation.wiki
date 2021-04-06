@@ -6,7 +6,7 @@ The following standards detail how a model should be packaged in order to functi
 
 Mandatory files:
 1.	Docker image 
-2.	ReadMe.md
+2.	ReadMe.txt
 
 # Docker Standards
 
