@@ -92,7 +92,7 @@ Once the container is running, the following outlines input and output formats, 
 | Data Cleansing and Validation by AI-LAB  | Data Transformation by Model |
 | ------------- | ------------- |
 | Filtering studies by body part, exam type, filetype etc. | Resizing, compressing |
-| Image filetype transformations <ul><li>E.g. Dicom SR → NIFTI</li><li>E.g.DICOM → PNG</li></ul> | Normalization  |
+| Image filetype transformations <ul><li>E.g. Dicom SR → DICOM</li><li>E.g.DICOM → PNG</li></ul> | Normalization  |
 | Dataset validation <ul><li>Check filetype among all data</li><li>Check for missing or invalid annotations</li><li>Select relevant series or images</li></ul> | Flipping, rotating, scaling |
 | Anonymization  | Additional filtering, feature extraction  |
 | Splitting dataset into batches and compiling results (for storage purposes)  | Anything else |
