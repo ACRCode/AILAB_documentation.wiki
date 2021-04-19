@@ -1,3 +1,5 @@
+The following metrics are calculated using [ACRConnect AILAB Evaluation Metrics](https://github.com/ACRCode/acrconnect-ai-lab-evaluation-metrics), an open source, python repo that is frequently updated with new features. 
+
 Assumptions:
 1. Algorithms are supervised
 2. Predicted values are directly compared to ground-truth values
@@ -36,6 +38,7 @@ Assumptions:
 1. Default metrics
    1. Mean dice coefficient
    2. Scatter plot of ground truth vs. prediction volumes with x=y line as reference
+   3. Hausdorff distance
 2. Optional metrics
    1. Histogram of dice coefficients
    2. Mean intersection over union
