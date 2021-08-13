@@ -20,12 +20,14 @@ The following may be updated with more functionality over time.
          2. Users will see a count of unknowns by element and the `studyInstanceUID`. Users will be pointed to the log files for more information on unknowns.
          3. For a particular `studyInstanceUID`, there can be many successful prediction elements and there can be many unknown prediction elements. 
          4. A typical reason for an unknown could be a confidence level that is not above a threshold set by the model developer. For example, the model is 51% confident that pneumonia is present but the developer has set 70% to be the minimum threshold for present and 30% to be the maximum threshold for absent and therefore, reports unknown for that particular study.
-   3. AI-LAB supports the following types of prediction elements:
-      1. Classification element
-      2. Continuous element
-      3. Bounding Box element
-      4. Segmentation element
-
+   3. Prediction data elements
+         1. AI-LAB supports the following types of prediction elements:
+              1. Classification element
+              2. Continuous element
+              3. Bounding Box element
+              4. Segmentation element
+         2. Each data element is defined at either the study, series, instance, or frame level. All pixel-level data elements, like bounding boxes and segmentations, are at the instance or frame level.
+         3. Some data elements should have only one prediction per object. For example, breast density classification is defined at the study level and therefore, there should be only one prediction returned per study. If the model returns multiple predictions for the same object when there is meant to only be one, AI-LAB will use the first prediction for the metrics calculations. Other data elements can have multiple predictions per object. For example, there can be multiple pneumonia bounding boxes returned for the same instance.
 
 ### JSON Key Value Pairs
 
@@ -51,7 +53,7 @@ classificationOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is a the instance level.|
+| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is at the instance level.|
 | `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `output` | object | Optional, beginning of classification predictions for specified key. Set to `NULL` to indicate unknown. |
 | Key class value (for example, `present`) | number | Optional, return a number between 0 and 1 indicating the probability of the study being in this class. Repeat for each Key class value.|
@@ -61,7 +63,7 @@ continuousOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is a the instance level.|
+| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is at the instance level.|
 | `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `output` | number | Optional, return a number indicating the prediction for the specified continuous key. Set to `NULL` to indicate unknown. |
 
@@ -71,7 +73,7 @@ boundingBoxOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is a the instance level.|
+| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is at the instance level.|
 | `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `output` | object | Optional, beginning of bounding box predictions for specified key and frame if present. The box is a rectangle defined by two points, top left hand corner and bottom right hand corner.  See [DICOM Information Object Definitions](http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2) for more information regarding the coordinate standards. Set to `NULL` to indicate unknown.|
 | `topLeftHandCorner` | object | Optional, define the x and y coordinates for the top left hand corner of the box. |
@@ -85,7 +87,7 @@ segmentationOutput group
 | Element | Type | Description and Valid Values|
 | ------------- | ------------- | ------------- |
 | `key` | string | Mandatory, provided by AI-LAB in sample JSON |
-| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is a the instance level.|
+| `seriesInstanceUID` | string | Optional, identifies the series within the study to which the reference applies. If absent, the annotation will be applied to all series. Required if the annotation is at the instance level.|
 | `sopInstanceUID` | string | Optional, identifies the instance within the series to which the reference applies. If absent, the annotation will be applied to all instances.|
 | `segmentNumber` | number | Optional, identifies the segment number to which the prediction applies. Required if there are multiple segmentation predictions for the same studyInstanceUID. The first segment is segment number 1 and segment numbers should increase monotonically. |
 | `output` | array | Optional, return a table with the same shape as the original image. Each value in the table is a 0 or 1 and represents the segmentation for the corresponding pixel. See [DICOM Information Object Definitions](http://dicom.nema.org/medical/Dicom/2016a/output/chtml/part03/sect_C.10.5.html#sect_C.10.5.1.2) for more information regarding the coordinate standards. Set to `NULL` to indicate unknown.|
