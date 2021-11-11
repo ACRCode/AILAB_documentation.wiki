@@ -1,4 +1,4 @@
-The following metrics are calculated using [ACRConnect AILAB Evaluation Metrics](https://github.com/ACRCode/acrconnect-ai-lab-evaluation-metrics), an open source, python repo that is frequently updated with new features. 
+The following metrics are calculated using [ACRConnect AI-LAB Evaluation Metrics](https://github.com/ACRCode/acrconnect-ai-lab-evaluation-metrics), an open source, python repo that is frequently updated with new features. 
 
 Assumptions:
 1. Algorithms are supervised
