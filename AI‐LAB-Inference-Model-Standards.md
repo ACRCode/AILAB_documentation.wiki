@@ -12,8 +12,9 @@ Mandatory files:
 
 Evaluating AI models from multiple vendors/developers for the same Touch-AI use case requires automation. AI-LAB uses Docker containers to run the model and requires the following standards.
 When a user begins an evaluation of a model, AI-LAB will first build the image and then run the container.  The following outlines Docker build and run requirements along with best practices.  Additionally, the model manifest is in line with the [Open Application Model Specifications](https://oam.dev/).
-
-1. Provide a Manifest (ReadMe.txt) that must contain the following: [Sample ReadMe.txt](https://github.com/ACRCode/AILAB_documentation/blob/master/sample_readme.txt)
+1. Package versions
+   1. Within the Docker file, specify the version(s) for each package.
+2. Provide a Manifest (ReadMe.txt) that must contain the following: [Sample ReadMe.txt](https://github.com/ACRCode/AILAB_documentation/blob/master/sample_readme.txt)
    1. How to build docker linux command line
       1. Optional: How to build from scratch if there is a GitHub repo associated with the build
       2. Suggested base image: Debian slim
@@ -45,12 +46,12 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
             2. Specify within the container metadata in the readme. Use the element `key`+`Threshold` as the field.
             3. Indicate a number between 0 and 1 that will serve as the threshold for the positive class. If probability of positive class is greater than or equal to the threshold, then classify as positive class. Else, classify as negative class.
          2. Additional optional fields will be added as needed.
-2. Docker build Logging
+3. Docker build Logging
    1. Write to stdout, stderr
-3. Size limitations
+4. Size limitations
    1. Remove any unnecessary packages etc.
    2. Recommend using Debian slim as a base image to keep size down
-4. Communication between the Docker container and the service
+5. Communication between the Docker container and the service
    1. The container can POST JSON messages back to AI-LAB service using the report_url run argument provided by the service.
    2. If the reportUrl provided is either unreachable or returning a non-200 status, the container should continue. AI-LAB will stop the container if there are any problems.
    3. At job completion set the ‘jobStatus’ to complete and post the JSON message to report_url
