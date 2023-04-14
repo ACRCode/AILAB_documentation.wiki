@@ -158,6 +158,8 @@ After the container returns the output JSON, AI-LAB will evaluate the model’s 
 
 ## Sample Implementation
 
-See the [random classifier model](https://github.com/ACRCode/AILAB_documentation/tree/master/random_classifier) for a simple implementation of the standards.
+See the [random classifier model](https://github.com/ACRCode/AILAB_documentation/tree/master/random_classifier) for a simple implementation of the on-premise inference model standards.
+
+See the [cloud model container](https://github.com/ACRCode/AILAB_documentation/tree/master/cloud_model_container) for a simple implementation of the cloud inference model standards.
 
 
