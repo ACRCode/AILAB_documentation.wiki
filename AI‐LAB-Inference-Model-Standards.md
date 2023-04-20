@@ -23,13 +23,13 @@ When a user begins an evaluation of a model, AI-LAB will first build the image a
          2. Suggestion: if you foresee needing to tweak any part of your model, make it a build argument so that the whole container does not need to be updated for a small fix
    2. How to run docker linux command line
       1. Mandatory Run-args – AI-LAB will set and pass these arguments during run
-         1. GPU: integer or `None`
+         1. GPU (`gpu`): integer or `None`
             1. GPU is a mandatory Run-arg even if the container does not utilize a GPU.
             2. `None` indicates that there is no GPU available.
-         2. Job ID: string
-         3. Report url: string
+         2. Job ID (`jobId`): string
+         3. Report url (`reportUrl`): string
             1. Note: The report url argument is only a mandatory run-arg for on-premise models. Cloud models will not have a report url argument.
-         4. S3: string
+         4. S3 (`bucket`): string
             1. Note: The s3 argument is only a mandatory run-arg for cloud models. On-premise models will not have an s3 argument. 
       2. Optional Run-args
          1. Record all other run-args in the readme file – for example the model weights could be a file passed at run time
