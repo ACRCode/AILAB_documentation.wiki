@@ -132,19 +132,14 @@ Once the container is running, the following outlines input and output formats, 
    2. Use the package boto3 to connect to the s3 bucket
    3. Folder structure
       1. Input Directory is `jobs/{jobId}/input/`
-         1. Within the bucket, all of the input files and input.csv will be in `jobs/{jobId}/input/`
-         2. Within the bucket, the path to the input.csv is `jobs/{jobId}/input/input.csv`
+         1. Within the bucket, the path to the input.csv is `jobs/{jobId}/input/input.csv`
             1. Each study will have a unique StudyInstanceUID. However, there may be multiple rows in the CSV if a study has more than one file associated with it. 
             2. The filepaths are absolute
             3. CSV format
                1. Row 1: headers with column names
                2. Column 1: `studyInstanceUID`
                3. Column 2: `filepath` (to instance level)
-      2. Scratch Directory is `jobs/{jobId}/scratch/`
-         1. Save any temporary data to scratch folder
-            1. E.g. numpy objects, processed pngs, tenserflow tensors, jsons etc.
-         2. Transformed data will not persist once inference is finished
-      3. Output Directory is `jobs/{jobId}/output/`
+      2. Output Directory is `jobs/{jobId}/output/`
          1. All container runtime output should be captured and stored in `jobs/{jobId}/output/modelname_timestamp.log` file. You can redirect stderr and stdout.
          2. Return raw predictions as JSONs and AI-LAB will run the evaluation metrics. See the [AI-LAB Output JSON Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Output-JSON-Standards).
             1. Once the inference is finished, save the predictions to the s3 bucket at `jobs/{jobId}/output/output.json`
