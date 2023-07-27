@@ -139,7 +139,9 @@ Once the container is running, the following outlines input and output formats, 
                1. Row 1: headers with column names
                2. Column 1: `studyInstanceUID`
                3. Column 2: `filepath` (to instance level)
-      2. Output Directory is `jobs/{jobId}/output/`
+      2. Scratch Directory
+            1. A writable file system will be mounted to the container at /tmp for use during execution with read write access. All files within /tmp will be deleted after job completion.      
+      3. Output Directory is `jobs/{jobId}/output/`
          1. All container runtime output should be captured and stored in `jobs/{jobId}/output/modelname_timestamp.log` file. You can redirect stderr and stdout.
          2. Return raw predictions as JSONs and AI-LAB will run the evaluation metrics. See the [AI-LAB Output JSON Standards](https://github.com/ACRCode/connect_documentation/wiki/AILAB-Output-JSON-Standards).
             1. Once the inference is finished, save the predictions to the s3 bucket at `jobs/{jobId}/output/output.json`
